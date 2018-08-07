@@ -1,7 +1,7 @@
 # Justification
 All the content previously storaged at Amazon Webservices (AWS) was transferred to the Google Cloud (GCloud) Platform. The actions executed for this migration were: 
 * Files and buckets from S3 transferred to GCloud Storage (keeping their original names)
-* Instances from EC2 shut down and their disk images transferred to GCloud Storage. These disk images can be attached to a GCloud instance and used to recover all structure from the EC2 instance system (more details at [Attaching a disk from EC2 instance to a GCloud Instance](https://github.com/biobureaubiotech/gcloudManagement/wiki/_new#attaching-a-disk-from-ec2-instance-to-a-gcloud-instance)). 
+* Instances from EC2 shut down and their disk images transferred to GCloud Storage. These disk images can be attached to a GCloud instance and used to recover all structure from the EC2 instance system (more details at [Attaching a disk from EC2 instance to a GCloud Instance](https://github.com/biobureaubiotech/gcloudManagement/wiki/Migration-from-S3-to-GCloud#attaching-a-disk-from-ec2-instance-to-a-gcloud-instance)). 
 ---
 
 # Attaching a disk from EC2 instance to a GCloud Instance
