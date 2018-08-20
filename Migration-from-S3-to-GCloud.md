@@ -4,7 +4,7 @@ All the content previously storaged at Amazon Webservices (AWS) was transferred 
 * Instances from EC2 shut down and their disk images transferred to GCloud Storage. These disk images can be attached to a GCloud instance and used to recover all structure from the EC2 instance system (more details at [Attaching a disk from EC2 instance to a GCloud Instance](https://github.com/biobureaubiotech/gcloudManagement/wiki/Migration-from-S3-to-GCloud#attaching-a-disk-from-ec2-instance-to-a-gcloud-instance)). 
 ---
 
-# Attaching a disk from EC2 instance to a GCloud Instance
+# Attaching a disk from an EC2 instance to a GCloud Instance
 For some instances at EC2 we were intereted in keeping their system structure to use it in future work at GCloud (saving us time to restablish the system). This was achieved taking copies of their hard disks and storing them at GCloud Storage. Those disks were stored at the bucket gs://s3-snapshots-disk-images (project: Bio Bureau Storage). In order to use those disks in a GCloud Instance, one should proceed with the following steps (assuming you are working at the Console graphical interface):
 1. Transform the disk in a image. Go to Compute Engine > Images. Then hit the Create Image button. Choose a name for the instance and, at Source field, choose Cloud Storage File. After finding the disk object at GCloud Storage, hit the Create button to create the image. 
 2. Once the disk image is created you can create a disk out of this image. Go to Compute Engine > Disks. Then hit the Create Disk button. Choose a name for the disk and, at Source Image (make sure Source Type field is selecting the Image option), search for the image recently created for the disk. You should be ready to hit the Create button and create the disk. 
@@ -24,7 +24,22 @@ For some instances at EC2 we were intereted in keeping their system structure to
     username@instance:~$ sudo mount /dev/partition_name /path/to/directory/where/will/be/mounted
     ```
     It's done! Now you can access all the disk content at the directory chosen to hold the disk. 
- 
+    
+    ### How to export an EC2 instance's disk?
+    Since AWS doesn't provide a tool for exporting their EC2 instance snapshots, we had to attach each existing snapshot to a new EC2 instance, create a disk image file for it (called disk.raw), compress it and export it. This was achieved after the following steps: 
+    1. create a EC2 volume from the EC2 snapshot  
+    2. attach the volume to an existing EC2 instance  
+    3. login to the EC2 instance's terminal
+    4. identify the name of the recently attached volume (using lsblk command, find the disk that is not mounted yet)
+    5. launch the command: 
+    ```console 
+    username@instance:~$ sudo dd if=/dev/disk_name of=disk.raw
+    ```
+    6. compress the disk image:
+    ```console 
+    username@instance:~$ sudo tar -Sczf name_of_compressed_disk-image.tar.gz disk.raw
+    ``` 
+    7. transfer compressed disk image to GCloud: gsutil cp name_of_compressed_disk-image.tar.gz gs://s3-snapshots-disk-images 
     ### Mount can be reverted if instance is stopped
     Beware the possibility that if the instance is stopped, the disk recently attached and mounted can be umounted. If this happens, only run the mount command again. 
     ### Why not to use the disk created from an EC2 instance to directly create a new GCloud Instance? 
