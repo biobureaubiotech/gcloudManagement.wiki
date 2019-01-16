@@ -26,7 +26,7 @@ At step 5, one may ask what exactly is the partition_name? To find it out, start
 ```console 
 username@instance:~$ lsblk
 ``` 
-It will show you all disks available. You will see that the instance already has a disk mounted (the one whose MOUNTPOINT is equals to "/") and another disk umounted. The umounted one is the disk you just attached. You will see that the disk already has a partition (named as "diskname+number", e.g. sdb1).     
+It will show you all disks available. You will see that the instance already has a disk mounted (the one whose MOUNTPOINT is equals to "/") and another disk umounted. The umounted one is the disk you just attached. And this disk has at least one partition (named as "diskname+number", e.g. sdb1). The main partition is the one whose size is equals to the size expected for the instance disk (usually dennoted by the number 1).      
 
 <p align="center">
    <img src="https://github.com/biobureaubiotech/gcloudManagement/blob/master/images/partition_to_mount_example.png">
