@@ -1,7 +1,7 @@
-#### The problem
+### The problem
 Sometimes an instance disk gets full, and you cannot connect to it since the VM doesn't have space to create credential files.  
 
-#### The solution
+### The solution
 Follow the steps to solve this issues:  
 1. Dettach the disk from the instance:  
     ```console  
@@ -25,6 +25,7 @@ PS: [click here](https://github.com/biobureaubiotech/gcloudManagement/wiki/Deali
     username@machine:$ gcloud compute instances detach-disk name-of-instance --disk=name-of-disk  
     ```  
 8. Create a new instance (it is possible to use the name of the original instance, since it has already been deleted) using the disk dettached at step 7 to boot.      
+
 
 #### The partition_name  
 At step 5, one may ask what exactly is the partition_name? To find it out, start by running the command: 
