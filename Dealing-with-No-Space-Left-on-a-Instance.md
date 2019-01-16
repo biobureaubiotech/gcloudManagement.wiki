@@ -13,7 +13,8 @@ Follow the steps to solve this issues:
 5. Connect to the temporary VM and mount the recently attached disk on it:  
     ```console 
     username@instance:~$ sudo mount /dev/partition_name /path/to/directory/where/will/be/mounted
-    ```
+    ```  
+PS: [click here](https://github.com/biobureaubiotech/gcloudManagement/wiki/Dealing-with-No-Space-Left-on-a-Instance#the-partition_name) if you don't know what the partition_name is
 6. Browse the folder used to mount the disk and delete/transfer files in order to free up some space.  
 7. Umount the disk  
     ```console 
