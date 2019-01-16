@@ -1,4 +1,8 @@
-Sometimes an instance disk gets full, and you cannot connect to it since the VM doesn't have space to create credential files. Follow the steps to solve this issues:  
+#### The problem
+Sometimes an instance disk gets full, and you cannot connect to it since the VM doesn't have space to create credential files.  
+
+#### Solution
+Follow the steps to solve this issues:  
 1. Dettach the disk from the instance:  
     ```console  
     username@machine:$ gcloud compute instances detach-disk name-of-instance --disk=name-of-disk  
