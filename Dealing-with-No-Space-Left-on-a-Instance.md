@@ -1,0 +1,22 @@
+Sometimes an instance disk gets full, and you cannot connect to it since the VM doesn't have space to create credential files. Follow the steps to solve this issues:  
+1. Dettach the disk from the instance:  
+    ```console  
+    username@machine:$ gcloud compute instances detach-disk name-of-instance --disk=name-of-disk  
+    ```  
+2. Create a temporary VM, that will be used to free up space on the dettached disk.  
+3. Delete the instance whose disk was dettached at step 1  
+4. Attach the disk dettached at step 1 to the temporary machine created at step 2.  
+5. Connect to the temporary VM and mount the recently attached disk:  
+    ```console 
+    username@instance:~$ sudo mount /dev/partition_name /path/to/directory/where/will/be/mounted
+    ```
+6. Browse the folder used to mount the disk and delete/transfer files in order to free up some space.  
+7. Umount the disk  
+    ```console 
+    username@instance:~$ sudo umount /dev/partition_name 
+    ```  
+7. Dettach the disk umounted at step 6 from the temporary VM:  
+    ```console  
+    username@machine:$ gcloud compute instances detach-disk name-of-instance --disk=name-of-disk  
+    ```  
+8. Create a new instance (it is possible to use the name of the original instance, since it has already been deleted) using the disk dettached at step 7 to boot.      
