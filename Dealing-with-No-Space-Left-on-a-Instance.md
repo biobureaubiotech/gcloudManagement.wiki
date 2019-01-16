@@ -5,8 +5,8 @@ Sometimes an instance disk gets full, and you cannot connect to it since the VM 
     ```  
 2. Create a temporary VM, that will be used to free up space on the dettached disk.  
 3. Delete the instance whose disk was dettached at step 1  
-4. Attach the disk dettached at step 1 to the temporary machine created at step 2.  
-5. Connect to the temporary VM and mount the recently attached disk:  
+4. Attach the disk dettached at step 1 to the temporary machine created at step 2. To do that, go to Compute Engine > VM Instances. Find the desidered instance and click on it. Then at the new page hit the Edit button. At Additional Disks, click on Add Item and select the desired disk. At the end of the page, hit Save and wait for the changes to be implemented.   
+5. Connect to the temporary VM and mount the recently attached disk on it:  
     ```console 
     username@instance:~$ sudo mount /dev/partition_name /path/to/directory/where/will/be/mounted
     ```
