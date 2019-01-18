@@ -24,23 +24,24 @@ For some instances at EC2 we were intereted in keeping their system structure to
     username@instance:~$ sudo mount /dev/partition_name /path/to/directory/where/will/be/mounted
     ```
     It's done! Now you can access all the disk content at the directory chosen to hold the disk. 
-    
-    ### How to export an EC2 instance's disk?
-    Since AWS doesn't provide a tool for exporting their EC2 instance snapshots, we had to attach each existing snapshot to a new EC2 instance, create a disk image file for it (called disk.raw), compress it and export it. This was achieved after the following steps: 
-    1. create a EC2 volume from the EC2 snapshot  
-    2. attach the volume to an existing EC2 instance  
-    3. login to the EC2 instance's terminal
-    4. identify the name of the recently attached volume (using lsblk command, find the disk that is not mounted yet)
-    5. launch the command: 
+---
+# Extra    
+### How to export an EC2 instance's disk?
+Since AWS doesn't provide a tool for exporting their EC2 instance snapshots, we had to attach each existing snapshot to a new EC2 instance, create a disk image file for it (called disk.raw), compress it and export it. This was achieved after the following steps:   
+1. create a EC2 volume from the EC2 snapshot  
+2. attach the volume to an existing EC2 instance  
+3. login to the EC2 instance's terminal
+4. identify the name of the recently attached volume (using lsblk command, find the disk that is not mounted yet)  
+5. launch the command:    
     ```console 
     username@instance:~$ sudo dd if=/dev/disk_name of=disk.raw
     ```
-    6. compress the disk image:
+6. compress the disk image:
     ```console 
     username@instance:~$ sudo tar -Sczf name_of_compressed_disk-image.tar.gz disk.raw
-    ``` 
-    7. transfer compressed disk image to GCloud: gsutil cp name_of_compressed_disk-image.tar.gz gs://s3-snapshots-disk-images 
-    ### Mount can be reverted if instance is stopped
-    Beware the possibility that if the instance is stopped, the disk recently attached and mounted can be umounted. If this happens, only run the mount command again. 
-    ### Why not to use the disk created from an EC2 instance to directly create a new GCloud Instance? 
-    One could want to use the disk recently created to create a new GCloud Instance, instead of having to attach it to an existing instance and having the extra work of mounting the disk. However, it seems that EC2 disks are not properly configured to boot a new instance. So, whenever you try to use a disk imported from a EC2 to create a new GCloud instance, the instance fails to initialize. 
+    ```  
+7. transfer compressed disk image to GCloud: gsutil cp name_of_compressed_disk-image.tar.gz gs://s3-snapshots-disk-images  
+### Mount can be reverted if instance is stopped
+Beware the possibility that if the instance is stopped, the disk recently attached and mounted can be umounted. If this happens, only run the mount command again. 
+### Why not to use the disk created from an EC2 instance to directly create a new GCloud Instance? 
+One could want to use the disk recently created to create a new GCloud Instance, instead of having to attach it to an existing instance and having the extra work of mounting the disk. However, it seems that EC2 disks are not properly configured to boot a new instance. So, whenever you try to use a disk imported from a EC2 to create a new GCloud instance, the instance fails to initialize. 
